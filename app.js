@@ -29,7 +29,7 @@ imprimirTexto('h1', 'Hora do Desafio');
 imprimirTexto('p', `Escolha um número de 1 a ${qtdNumLimite}`);
 
 function gerarNumeroAleatorio() {
-    let numeroAleatorio = parseInt(Math.random() * 10 + 1);
+    let numeroAleatorio = parseInt(Math.random() * qtdNumLimite + 1);
     let qtdElementosNaLista = ListaNumerosAleatorio.length;
     if (qtdElementosNaLista == qtdNumLimite) {
         ListaNumerosAleatorio = [];
@@ -62,21 +62,26 @@ function exibirMensagemTela(){
 exibirMensagemTela();
 function verificarChute(){
     let chute = document.querySelector('.container__input');
-    let tentativas = tentativa != 1 ? 'tentativas' : 'tentativa';
-    if(parseInt(chute.value) == numeroSecreto){
-        imprimirTexto('h1', 'Acertou !!!');
-        imprimirTexto('p', `Prabéns você acertou o número secreto
-             ${numeroSecreto} com ${tentativa} ${tentativas}`);
-        document.getElementById('reiniciar').removeAttribute('disabled');
-    }else {
-        if (numeroSecreto > (chute.value)) {
-            imprimirTexto('h1', 'Tente Novamente!!! ');
-            imprimirTexto('p', `Número secreto é maior `);
+    if (chute.value != ''){
+        let tentativas = tentativa != 1 ? 'tentativas' : 'tentativa';
+        if(parseInt(chute.value) == numeroSecreto){
+            imprimirTexto('h1', 'Acertou !!!');
+            imprimirTexto('p', `Prabéns você acertou o número secreto
+                ${numeroSecreto} com ${tentativa} ${tentativas}`);
+            document.getElementById('reiniciar').removeAttribute('disabled');
         }else {
-            imprimirTexto('h1', 'Tente Novamente!!! ');
-            imprimirTexto('p', `Número secreto é menor `);
+            if (numeroSecreto > (chute.value)) {
+                imprimirTexto('h1', 'Tente Novamente!!! ');
+                imprimirTexto('p', `Número secreto é maior `);
+            }else {
+                imprimirTexto('h1', 'Tente Novamente!!! ');
+                imprimirTexto('p', `Número secreto é menor `);
+            }
+            tentativa++;
+            limparCampo();
         }
-        tentativa++;
-        limparCampo();
+    }else{
+        alert('Por favor inserir valor válido!!! ');
     }
+    
 }
